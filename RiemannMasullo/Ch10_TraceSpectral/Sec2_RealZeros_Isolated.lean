@@ -45,7 +45,8 @@ without modifying any declaration on `main` or adding any `sorry`.
     `spectralStripJet_multiple_real_zeros_finite_rat_of_dirichletGRH`:
     sufficiency of cofinite off-line simplicity and of `DirichletLNonvanishingRightOfHalf`.
   * `spectralStripJet_multiple_zero_lines_finite_rat_iff_dirichlet`:
-    exact Dirichlet characterization of `#7453 ∧ #7485` over `ℚ`.
+    exact Dirichlet characterization over `ℚ` of the finiteness of the lines carrying multiple
+    zeros, for one fixed basepoint choice `χ`.
 
 Nothing here is imported by the rest of the library. -/
 
@@ -2040,11 +2041,13 @@ theorem spectralStripJet_multiple_real_zeros_finite_rat_of_dirichletGRH
   exact (zero_le : (0 : ℕ∞) ≤ 1)
 
 /-- Paper: Proposition 10.2.2.2, pp. 446–447.
-Over `ℚ`, finiteness of all vertical lines carrying multiple zeros of completed Hecke
-`L`-functions (`#7453 ∧ #7485`) holds if and only if there is one finite set `S : Finset ℝ`
+Over `ℚ` and for one fixed spectral basepoint choice `χ`, the set of real parts `σ` of the
+vertical lines carrying multiple zeros of completed Hecke `L`-functions is finite (the statement
+of the private `spectralStripJet_order_and_margin_multiple_zero_lines_finite` of `Sec2`, which
+is proved there from `#7453` and `#7485`) if and only if there is one finite set `S : Finset ℝ`
 containing the real parts of all multiple zeros in `1 / 2 < Re z < 1` across all primitive
 Dirichlet characters of all conductors `N ≥ 1`.
-Deviation: The paper does not state this Dirichlet characterization of `#7453 ∧ #7485` over `ℚ`. -/
+Deviation: The paper does not state this Dirichlet characterization over `ℚ`. -/
 theorem spectralStripJet_multiple_zero_lines_finite_rat_iff_dirichlet
     (χ : PontryaginDual C₁ℚ → PontryaginDual Cℚ) (_hχ : IsSpectralBasepointChoice (F := ℚ) χ) :
     {σ : ℝ | ∃ (ω : PontryaginDual C₁ℚ) (t : ℝ), 1 < multℚ(χ ω, shift(σ, t))}.Finite ↔
